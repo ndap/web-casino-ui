@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - ALDAFABERKAH77</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "casino-gold": "#FFD700",
+              "casino-red": "#DC2626",
+              "casino-dark": "#1F2937",
+              "casino-purple": "#7C3AED",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-gradient-to-br from-casino-dark via-gray-900 to-casino-purple min-h-screen"
+  >
+    <!-- Sidebar -->
+    <div
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-black/30 backdrop-blur-md border-r border-casino-gold/20 transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Logo -->
+        <div
+          class="flex items-center justify-center h-16 px-4 border-b border-casino-gold/20"
+        >
+          <h1 class="text-xl font-bold text-casino-gold">
+            <i class="fas fa-dice-d20 mr-2"></i>ALDAFABERKAH77
+          </h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-6 space-y-2">
+          <a
+            href="dashboard.html"
+            class="flex items-center px-4 py-3 text-casino-gold bg-casino-gold/20 rounded-lg"
+          >
+            <i class="fas fa-tachometer-alt mr-3"></i>
+            Dashboard
+          </a>
+          <a
+            href="game.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-gamepad mr-3"></i>
+            Games
+          </a>
+          <a
+            href="profile.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-user mr-3"></i>
+            Profile
+          </a>
+          <a
+            href="wallet.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-wallet mr-3"></i>
+            Wallet
+          </a>
+        </nav>
+
+        <!-- User Info -->
+        <div class="p-4 border-t border-casino-gold/20">
+          <div class="flex items-center space-x-3 mb-4">
+            <div
+              class="w-10 h-10 bg-casino-gold rounded-full flex items-center justify-center"
+            >
+              <i class="fas fa-user text-black"></i>
+            </div>
+            <div>
+              <p class="text-white font-medium">Rusmono</p>
+              <p class="text-gray-400 text-sm">VIP Member</p>
+            </div>
+          </div>
+          <button
+            onclick="logout()"
+            class="w-full bg-casino-red text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64">
+      <!-- Header -->
+      <header
+        class="bg-black/20 backdrop-blur-md border-b border-casino-gold/20"
+      >
+        <div class="flex items-center justify-between px-4 py-4">
+          <div class="flex items-center space-x-4">
+            <button
+              id="sidebarToggle"
+              class="lg:hidden text-white hover:text-casino-gold transition-colors"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-white">Dashboard</h2>
+          </div>
+          <div class="flex items-center space-x-4">
+            <!-- Notifications -->
+            <button
+              class="relative text-white hover:text-casino-gold transition-colors"
+            >
+              <i class="fas fa-bell text-xl"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-casino-red text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                >3</span
+              >
+            </button>
+            <!-- Wallet Balance -->
+            <div class="bg-casino-gold/20 px-4 py-2 rounded-lg">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-coins text-casino-gold"></i>
+                <span class="text-white font-semibold">Rp 2,500,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="p-6">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-white mb-2">
+            Selamat Datang, Rusmono!
+          </h1>
+          <p class="text-gray-300">
+            Nikmati permainan seru dan menangkan hadiah menarik hari ini.
+          </p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div
+            class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-400 text-sm">Total Deposit</p>
+                <p class="text-2xl font-bold text-white">Rp 5,000,000</p>
+              </div>
+              <div
+                class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-arrow-up text-green-400"></i>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
+          >
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-400 text-sm">Total Withdraw</p>
+                <p class="text-2xl font-bold text-white">Rp 2,500,000</p>
+              </div>
+              <div
+                class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-arrow-down text-blue-400"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promotions -->
+        <div
+          class="bg-gradient-to-r from-casino-gold/20 to-casino-red/20 backdrop-blur-md rounded-xl p-6 border border-casino-gold/30 mb-8"
+        >
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">
+                <i class="fas fa-gift mr-2"></i>Bonus Harian Tersedia!
+              </h3>
+              <p class="text-gray-300">
+                Dapatkan bonus deposit 50% untuk deposit pertama hari ini
+              </p>
+            </div>
+            <button
+              class="bg-casino-gold text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors"
+            >
+              Klaim Sekarang
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebarOverlay"
+      class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"
+    ></div>
+
+    <!-- Scripts -->
+    <script>
+      // Sidebar toggle for mobile
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+      sidebarToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("-translate-x-full");
+        sidebarOverlay.classList.toggle("hidden");
+      });
+
+      sidebarOverlay.addEventListener("click", () => {
+        sidebar.classList.add("-translate-x-full");
+        sidebarOverlay.classList.add("hidden");
+      });
+
+      // Logout function
+      function logout() {
+        if (confirm("Apakah Anda yakin ingin logout?")) {
+          alert("Logout berhasil!");
+          window.location.href = "../auth/login.html";
+        }
+      }
+
+      // Claim bonus button
+      document
+        .querySelector('button:contains("Klaim Sekarang")')
+        ?.addEventListener("click", function () {
+          alert("Bonus berhasil diklaim! Silakan cek wallet Anda.");
+        });
+
+      // Add some interactive animations
+      document.addEventListener("DOMContentLoaded", function () {
+        // Animate stats cards on load
+        const statsCards = document.querySelectorAll(
+          ".grid.grid-cols-1.md\\:grid-cols-2 > div"
+        );
+        statsCards.forEach((card, index) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          setTimeout(() => {
+            card.style.transition = "all 0.5s ease";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          }, index * 100);
+        });
+      });
+
+      // Real-time balance update simulation
+      function updateBalance() {
+        const balanceElement = document.querySelector(
+          ".bg-casino-gold\\/20 span"
+        );
+        if (balanceElement) {
+          const currentBalance = parseInt(
+            balanceElement.textContent.replace(/[^\d]/g, "")
+          );
+          const newBalance = currentBalance + Math.floor(Math.random() * 10000);
+          balanceElement.textContent = `Rp ${newBalance.toLocaleString(
+            "id-ID"
+          )}`;
+        }
+      }
+
+      // Update balance every 30 seconds
+      setInterval(updateBalance, 30000);
+
+      // Add notification click handler
+      document
+        .querySelector("button:has(.fa-bell)")
+        ?.addEventListener("click", function () {
+          alert(
+            "Anda memiliki 3 notifikasi baru:\n1. Bonus harian tersedia\n2. Turnamen poker dimulai\n3. Deposit berhasil diproses"
+          );
+        });
+    </script>
+  </body>
+</html>

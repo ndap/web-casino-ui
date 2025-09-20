@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar - CasinoApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "casino-gold": "#FFD700",
+              "casino-red": "#DC2626",
+              "casino-dark": "#1F2937",
+              "casino-purple": "#7C3AED",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-gradient-to-br from-casino-dark via-gray-900 to-casino-purple min-h-screen"
+  >
+    <!-- Navigation -->
+    <nav
+      class="bg-black/20 backdrop-blur-md fixed w-full z-50 border-b border-casino-gold/20"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <a
+                href="../index.html"
+                class="text-2xl font-bold text-casino-gold"
+              >
+                <i class="fas fa-dice-d20 mr-2"></i>CasinoApp
+              </a>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <a
+              href="login.html"
+              class="text-white hover:text-casino-gold px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              >Masuk</a
+            >
+            <a
+              href="../index.html"
+              class="text-white hover:text-casino-gold px-3 py-2 rounded-md text-sm font-medium transition-colors"
+            >
+              <i class="fas fa-home mr-1"></i>Beranda
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div
+      class="pt-16 min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="max-w-md w-full space-y-8">
+        <!-- Header -->
+        <div class="text-center">
+          <br />
+          <div
+            class="mx-auto h-16 w-16 bg-casino-gold rounded-full flex items-center justify-center mb-4"
+          >
+            <i class="fas fa-user-plus text-2xl text-black"></i>
+          </div>
+          <h2 class="text-3xl font-bold text-white mb-2">Buat Akun Baru</h2>
+          <p class="text-gray-300">
+            Bergabunglah dengan CasinoApp dan dapatkan bonus selamat datang!
+          </p>
+        </div>
+
+        <!-- Registration Form -->
+        <div
+          class="bg-white/10 backdrop-blur-md rounded-xl p-8 border border-white/20"
+        >
+          <form class="space-y-6" id="registerForm">
+            <!-- Email -->
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-medium text-white mb-2"
+              >
+                <i class="fas fa-envelope mr-2"></i>Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+                placeholder="Masukkan email Anda"
+              />
+              <div class="error-message text-red-400 text-sm mt-1 hidden"></div>
+            </div>
+
+            <!-- Username -->
+            <div>
+              <label
+                for="username"
+                class="block text-sm font-medium text-white mb-2"
+              >
+                <i class="fas fa-at mr-2"></i>Username
+              </label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                required
+                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+                placeholder="Pilih username unik"
+              />
+              <div class="error-message text-red-400 text-sm mt-1 hidden"></div>
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label
+                for="password"
+                class="block text-sm font-medium text-white mb-2"
+              >
+                <i class="fas fa-lock mr-2"></i>Password
+              </label>
+              <div class="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all pr-12"
+                  placeholder="Minimal 8 karakter"
+                />
+                <button
+                  type="button"
+                  onclick="togglePassword('password')"
+                  class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                >
+                  <i class="fas fa-eye" id="password-eye"></i>
+                </button>
+              </div>
+              <div class="error-message text-red-400 text-sm mt-1 hidden"></div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+              <label
+                for="confirmPassword"
+                class="block text-sm font-medium text-white mb-2"
+              >
+                <i class="fas fa-lock mr-2"></i>Konfirmasi Password
+              </label>
+              <div class="relative">
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  required
+                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all pr-12"
+                  placeholder="Ulangi password Anda"
+                />
+                <button
+                  type="button"
+                  onclick="togglePassword('confirmPassword')"
+                  class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                >
+                  <i class="fas fa-eye" id="confirmPassword-eye"></i>
+                </button>
+              </div>
+              <div class="error-message text-red-400 text-sm mt-1 hidden"></div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <input
+                  id="terms"
+                  name="terms"
+                  type="checkbox"
+                  required
+                  class="w-4 h-4 bg-white/10 border border-white/20 rounded focus:ring-casino-gold focus:ring-2 text-casino-gold"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="terms" class="text-gray-300">
+                  Saya menyetujui
+                  <a
+                    href="#"
+                    class="text-casino-gold hover:text-yellow-400 transition-colors"
+                    >Syarat & Ketentuan</a
+                  >
+                  dan
+                  <a
+                    href="#"
+                    class="text-casino-gold hover:text-yellow-400 transition-colors"
+                    >Kebijakan Privasi</a
+                  >
+                </label>
+              </div>
+            </div>
+
+            <!-- Marketing Consent -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5">
+                <input
+                  id="marketing"
+                  name="marketing"
+                  type="checkbox"
+                  class="w-4 h-4 bg-white/10 border border-white/20 rounded focus:ring-casino-gold focus:ring-2 text-casino-gold"
+                />
+              </div>
+              <div class="ml-3 text-sm">
+                <label for="marketing" class="text-gray-300">
+                  Saya ingin menerima informasi promo dan bonus
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div>
+              <button
+                type="submit"
+                class="w-full bg-casino-gold text-black py-3 px-4 rounded-lg font-bold text-lg hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:ring-offset-2 focus:ring-offset-transparent transition-all transform hover:scale-105"
+              >
+                <i class="fas fa-user-plus mr-2"></i>Daftar Sekarang
+              </button>
+            </div>
+          </form>
+
+          <!-- Login Link -->
+          <div class="mt-6 text-center">
+            <p class="text-gray-300">
+              Sudah punya akun?
+              <a
+                href="login.html"
+                class="text-casino-gold hover:text-yellow-400 font-medium transition-colors"
+              >
+                Masuk di sini
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black/30 border-t border-casino-gold/20 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center">
+          <p class="text-gray-300 text-sm">
+            © 2024 CasinoApp. Semua hak dilindungi undang-undang.
+          </p>
+          <div class="mt-4 flex justify-center space-x-6">
+            <a
+              href="#"
+              class="text-gray-300 hover:text-casino-gold transition-colors text-sm"
+              >Syarat & Ketentuan</a
+            >
+            <a
+              href="#"
+              class="text-gray-300 hover:text-casino-gold transition-colors text-sm"
+              >Kebijakan Privasi</a
+            >
+            <a
+              href="#"
+              class="text-gray-300 hover:text-casino-gold transition-colors text-sm"
+              >Support</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Toggle password visibility
+      function togglePassword(fieldId) {
+        const field = document.getElementById(fieldId);
+        const eye = document.getElementById(fieldId + "-eye");
+
+        if (field.type === "password") {
+          field.type = "text";
+          eye.classList.remove("fa-eye");
+          eye.classList.add("fa-eye-slash");
+        } else {
+          field.type = "password";
+          eye.classList.remove("fa-eye-slash");
+          eye.classList.add("fa-eye");
+        }
+      }
+
+      // Form validation
+      function validateForm() {
+        let isValid = true;
+        const form = document.getElementById("registerForm");
+        const inputs = form.querySelectorAll("input[required]");
+
+        // Clear previous errors
+        document.querySelectorAll(".error-message").forEach((error) => {
+          error.classList.add("hidden");
+          error.textContent = "";
+        });
+
+        inputs.forEach((input) => {
+          const errorDiv = input.parentNode.querySelector(".error-message");
+
+          // Check if field is empty
+          if (!input.value.trim()) {
+            errorDiv.textContent = "Field ini wajib diisi";
+            errorDiv.classList.remove("hidden");
+            isValid = false;
+            return;
+          }
+
+          // Email validation
+          if (input.type === "email") {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(input.value)) {
+              errorDiv.textContent = "Format email tidak valid";
+              errorDiv.classList.remove("hidden");
+              isValid = false;
+            }
+          }
+
+          // Password validation
+          if (input.name === "password") {
+            if (input.value.length < 8) {
+              errorDiv.textContent = "Password minimal 8 karakter";
+              errorDiv.classList.remove("hidden");
+              isValid = false;
+            }
+          }
+
+          // Confirm password validation
+          if (input.name === "confirmPassword") {
+            const password = document.getElementById("password").value;
+            if (input.value !== password) {
+              errorDiv.textContent = "Password tidak cocok";
+              errorDiv.classList.remove("hidden");
+              isValid = false;
+            }
+          }
+
+          // Username validation
+          if (input.name === "username") {
+            const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+            if (!usernameRegex.test(input.value)) {
+              errorDiv.textContent =
+                "Username hanya boleh huruf, angka, dan underscore (3-20 karakter)";
+              errorDiv.classList.remove("hidden");
+              isValid = false;
+            }
+          }
+        });
+
+        return isValid;
+      }
+
+      // Form submission
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (validateForm()) {
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML =
+              '<i class="fas fa-spinner fa-spin mr-2"></i>Mendaftar...';
+            submitBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+              // Reset button
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+
+              // Show success message
+              alert("Pendaftaran berhasil! Akun Anda telah dibuat.");
+
+              // Redirect to login page
+              window.location.href = "login.html";
+            }, 2000);
+          }
+        });
+
+      // Real-time validation
+      document.querySelectorAll("input").forEach((input) => {
+        input.addEventListener("blur", function () {
+          if (this.value.trim()) {
+            validateForm();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

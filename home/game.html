@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crash Game - ALDAFABERKAH77</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "casino-gold": "#FFD700",
+              "casino-red": "#DC2626",
+              "casino-dark": "#1F2937",
+              "casino-purple": "#7C3AED",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-gradient-to-br from-casino-dark via-gray-900 to-casino-purple min-h-screen"
+  >
+    <!-- Sidebar -->
+    <div
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-black/30 backdrop-blur-md border-r border-casino-gold/20 transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Logo -->
+        <div
+          class="flex items-center justify-center h-16 px-4 border-b border-casino-gold/20"
+        >
+          <h1 class="text-xl font-bold text-casino-gold">
+            <i class="fas fa-dice-d20 mr-2"></i>ALDAFABERKAH77
+          </h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-6 space-y-2">
+          <a
+            href="dashboard.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-tachometer-alt mr-3"></i>
+            Dashboard
+          </a>
+          <a
+            href="game.html"
+            class="flex items-center px-4 py-3 text-casino-gold bg-casino-gold/20 rounded-lg"
+          >
+            <i class="fas fa-gamepad mr-3"></i>
+            Games
+          </a>
+          <a
+            href="profile.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-user mr-3"></i>
+            Profile
+          </a>
+          <a
+            href="wallet.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-wallet mr-3"></i>
+            Wallet
+          </a>
+        </nav>
+
+        <!-- User Info -->
+        <div class="p-4 border-t border-casino-gold/20">
+          <div class="flex items-center space-x-3 mb-4">
+            <div
+              class="w-10 h-10 bg-casino-gold rounded-full flex items-center justify-center"
+            >
+              <i class="fas fa-user text-black"></i>
+            </div>
+            <div>
+              <p class="text-white font-medium">Rusmono</p>
+              <p class="text-gray-400 text-sm">VIP Member</p>
+            </div>
+          </div>
+          <button
+            onclick="logout()"
+            class="w-full bg-casino-red text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64">
+      <!-- Header -->
+      <header
+        class="bg-black/20 backdrop-blur-md border-b border-casino-gold/20"
+      >
+        <div class="flex items-center justify-between px-4 py-4">
+          <div class="flex items-center space-x-4">
+            <button
+              id="sidebarToggle"
+              class="lg:hidden text-white hover:text-casino-gold transition-colors"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-white">
+              <i class="fas fa-rocket mr-2"></i>Crash Game
+            </h2>
+          </div>
+          <div class="flex items-center space-x-4">
+            <!-- Notifications -->
+            <button
+              class="relative text-white hover:text-casino-gold transition-colors"
+            >
+              <i class="fas fa-bell text-xl"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-casino-red text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                >3</span
+              >
+            </button>
+            <!-- Wallet Balance -->
+            <div class="bg-casino-gold/20 px-4 py-2 rounded-lg">
+              <div class="flex items-center space-x-2">
+                <i class="fas fa-coins text-casino-gold"></i>
+                <span class="text-white font-semibold">Rp 2,500,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Game Content -->
+      <main class="p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Game Area -->
+          <div class="lg:col-span-2">
+            <!-- Game Display -->
+            <div
+              class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-6"
+            >
+              <div class="text-center">
+                <h3 class="text-2xl font-bold text-white mb-4">Crash Game</h3>
+
+                <!-- Multiplier Display -->
+                <div class="relative mb-6">
+                  <div
+                    id="multiplierDisplay"
+                    class="text-6xl font-bold text-casino-gold mb-2"
+                  >
+                    1.00x
+                  </div>
+                  <div class="text-gray-300 text-lg">
+                    <span id="gameStatus">Menunggu game dimulai...</span>
+                  </div>
+                </div>
+
+                <!-- Game Chart -->
+                <div class="bg-black/30 rounded-lg p-4 mb-6">
+                  <canvas id="gameChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="flex justify-center space-x-4">
+                  <button
+                    id="betButton"
+                    class="bg-casino-gold text-black px-8 py-4 rounded-lg text-xl font-bold hover:bg-yellow-400 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled
+                  >
+                    <i class="fas fa-play mr-2"></i>BET
+                  </button>
+                  <button
+                    id="cashoutButton"
+                    class="bg-casino-red text-white px-8 py-4 rounded-lg text-xl font-bold hover:bg-red-700 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled
+                  >
+                    <i class="fas fa-hand-holding-usd mr-2"></i>CASHOUT
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Game History -->
+            <div
+              class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
+            >
+              <h4 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-history mr-2"></i>History Game
+              </h4>
+              <div id="gameHistory" class="space-y-2 max-h-40 overflow-y-auto">
+                <!-- History items will be added here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Betting Panel -->
+          <div class="space-y-6">
+            <!-- Bet Amount -->
+            <div
+              class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
+            >
+              <h4 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-coins mr-2"></i>Bet Amount
+              </h4>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-gray-300 text-sm mb-2"
+                    >Jumlah Bet</label
+                  >
+                  <div class="relative">
+                    <input
+                      type="number"
+                      id="betAmount"
+                      class="w-full bg-black/30 text-white px-4 py-3 rounded-lg border border-casino-gold/30 focus:border-casino-gold focus:outline-none"
+                      placeholder="0"
+                      min="1000"
+                      step="1000"
+                    />
+                    <span class="absolute right-3 top-3 text-gray-400">Rp</span>
+                  </div>
+                </div>
+
+                <!-- Quick Bet Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    class="quick-bet bg-casino-gold/20 text-casino-gold py-2 px-3 rounded-lg hover:bg-casino-gold/30 transition-colors"
+                    data-amount="10000"
+                  >
+                    10K
+                  </button>
+                  <button
+                    class="quick-bet bg-casino-gold/20 text-casino-gold py-2 px-3 rounded-lg hover:bg-casino-gold/30 transition-colors"
+                    data-amount="50000"
+                  >
+                    50K
+                  </button>
+                  <button
+                    class="quick-bet bg-casino-gold/20 text-casino-gold py-2 px-3 rounded-lg hover:bg-casino-gold/30 transition-colors"
+                    data-amount="100000"
+                  >
+                    100K
+                  </button>
+                  <button
+                    class="quick-bet bg-casino-gold/20 text-casino-gold py-2 px-3 rounded-lg hover:bg-casino-gold/30 transition-colors"
+                    data-amount="500000"
+                  >
+                    500K
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Auto Cashout -->
+            <div
+              class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
+            >
+              <h4 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-bolt mr-2"></i>Auto Cashout
+              </h4>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-gray-300 text-sm mb-2"
+                    >Multiplier Target</label
+                  >
+                  <div class="relative">
+                    <input
+                      type="number"
+                      id="autoCashout"
+                      class="w-full bg-black/30 text-white px-4 py-3 rounded-lg border border-casino-gold/30 focus:border-casino-gold focus:outline-none"
+                      placeholder="2.00"
+                      min="1.01"
+                      step="0.01"
+                    />
+                    <span class="absolute right-3 top-3 text-gray-400">x</span>
+                  </div>
+                </div>
+
+                <!-- Quick Auto Cashout Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    class="quick-cashout bg-casino-purple/20 text-casino-purple py-2 px-3 rounded-lg hover:bg-casino-purple/30 transition-colors"
+                    data-multiplier="2.00"
+                  >
+                    2.00x
+                  </button>
+                  <button
+                    class="quick-cashout bg-casino-purple/20 text-casino-purple py-2 px-3 rounded-lg hover:bg-casino-purple/30 transition-colors"
+                    data-multiplier="5.00"
+                  >
+                    5.00x
+                  </button>
+                  <button
+                    class="quick-cashout bg-casino-purple/20 text-casino-purple py-2 px-3 rounded-lg hover:bg-casino-purple/30 transition-colors"
+                    data-multiplier="10.00"
+                  >
+                    10.00x
+                  </button>
+                  <button
+                    class="quick-cashout bg-casino-purple/20 text-casino-purple py-2 px-3 rounded-lg hover:bg-casino-purple/30 transition-colors"
+                    data-multiplier="20.00"
+                  >
+                    20.00x
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Current Bet Info -->
+            <div
+              class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20"
+            >
+              <h4 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-info-circle mr-2"></i>Bet Info
+              </h4>
+              <div class="space-y-3">
+                <div class="flex justify-between">
+                  <span class="text-gray-300">Bet Amount:</span>
+                  <span class="text-white font-semibold" id="currentBetAmount"
+                    >Rp 0</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-300">Auto Cashout:</span>
+                  <span class="text-white font-semibold" id="currentAutoCashout"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-gray-300">Status:</span>
+                  <span class="text-white font-semibold" id="betStatus"
+                    >Tidak ada bet</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebarOverlay"
+      class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"
+    ></div>
+
+    <!-- Scripts -->
+    <script>
+      // Game state
+      let gameState = "waiting"; // waiting, running, crashed
+      let currentMultiplier = 1.0;
+      let betAmount = 0;
+      let autoCashout = 0;
+      let gameHistory = [];
+      let chart = null;
+
+      // DOM elements
+      const multiplierDisplay = document.getElementById("multiplierDisplay");
+      const gameStatus = document.getElementById("gameStatus");
+      const betButton = document.getElementById("betButton");
+      const cashoutButton = document.getElementById("cashoutButton");
+      const betAmountInput = document.getElementById("betAmount");
+      const autoCashoutInput = document.getElementById("autoCashout");
+      const currentBetAmount = document.getElementById("currentBetAmount");
+      const currentAutoCashout = document.getElementById("currentAutoCashout");
+      const betStatus = document.getElementById("betStatus");
+      const gameHistoryDiv = document.getElementById("gameHistory");
+
+      // Initialize chart
+      function initChart() {
+        const ctx = document.getElementById("gameChart").getContext("2d");
+        chart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: [],
+            datasets: [
+              {
+                label: "Multiplier",
+                data: [],
+                borderColor: "#FFD700",
+                backgroundColor: "rgba(255, 215, 0, 0.1)",
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false,
+              },
+            },
+            scales: {
+              x: {
+                display: false,
+              },
+              y: {
+                beginAtZero: true,
+                grid: {
+                  color: "rgba(255, 255, 255, 0.1)",
+                },
+                ticks: {
+                  color: "#fff",
+                  callback: function (value) {
+                    return value.toFixed(2) + "x";
+                  },
+                },
+              },
+            },
+            elements: {
+              point: {
+                radius: 0,
+              },
+            },
+          },
+        });
+      }
+
+      // Update multiplier display
+      function updateMultiplier(multiplier) {
+        currentMultiplier = multiplier;
+        multiplierDisplay.textContent = multiplier.toFixed(2) + "x";
+
+        // Update chart
+        if (chart) {
+          chart.data.labels.push("");
+          chart.data.datasets[0].data.push(multiplier);
+          chart.update("none");
+        }
+      }
+
+      // Start new game
+      function startNewGame() {
+        gameState = "running";
+        currentMultiplier = 1.0;
+        updateMultiplier(currentMultiplier);
+        gameStatus.textContent = "Game sedang berjalan...";
+        betButton.disabled = true;
+        cashoutButton.disabled = false;
+
+        // Clear chart
+        if (chart) {
+          chart.data.labels = [];
+          chart.data.datasets[0].data = [];
+          chart.update();
+        }
+
+        // Start multiplier animation
+        animateMultiplier();
+      }
+
+      // Animate multiplier
+      function animateMultiplier() {
+        if (gameState !== "running") return;
+
+        const increment = Math.random() * 0.1 + 0.01;
+        currentMultiplier += increment;
+        updateMultiplier(currentMultiplier);
+
+        // Check auto cashout
+        if (autoCashout > 0 && currentMultiplier >= autoCashout) {
+          cashout();
+          return;
+        }
+
+        // Random crash (simplified)
+        const crashChance = Math.random();
+        if (crashChance < 0.02) {
+          // 2% chance to crash each frame
+          crash();
+          return;
+        }
+
+        setTimeout(animateMultiplier, 100);
+      }
+
+      // Cashout
+      function cashout() {
+        if (gameState !== "running" || betAmount === 0) return;
+
+        const winAmount = betAmount * currentMultiplier;
+        const profit = winAmount - betAmount;
+
+        gameState = "waiting";
+        gameStatus.textContent = `Cashout! Menang Rp ${winAmount.toLocaleString(
+          "id-ID"
+        )} (Profit: Rp ${profit.toLocaleString("id-ID")})`;
+
+        // Add to history
+        addToHistory(currentMultiplier, "win", winAmount);
+
+        // Reset
+        resetGame();
+
+        // Show win animation
+        showWinAnimation(winAmount);
+      }
+
+      // Crash
+      function crash() {
+        gameState = "crashed";
+        gameStatus.textContent = `Crashed at ${currentMultiplier.toFixed(2)}x`;
+
+        // Add to history
+        addToHistory(currentMultiplier, "lose", 0);
+
+        // Reset
+        resetGame();
+
+        // Show crash animation
+        showCrashAnimation();
+      }
+
+      // Reset game
+      function resetGame() {
+        betButton.disabled = false;
+        cashoutButton.disabled = true;
+        betAmount = 0;
+        autoCashout = 0;
+        updateBetInfo();
+
+        // Start new game after 3 seconds
+        setTimeout(() => {
+          if (gameState === "waiting") {
+            startNewGame();
+          }
+        }, 3000);
+      }
+
+      // Add to history
+      function addToHistory(multiplier, result, amount) {
+        const historyItem = {
+          multiplier: multiplier,
+          result: result,
+          amount: amount,
+          timestamp: new Date(),
+        };
+
+        gameHistory.unshift(historyItem);
+        if (gameHistory.length > 10) {
+          gameHistory.pop();
+        }
+
+        updateHistoryDisplay();
+      }
+
+      // Update history display
+      function updateHistoryDisplay() {
+        gameHistoryDiv.innerHTML = "";
+        gameHistory.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = `flex justify-between items-center p-2 rounded-lg ${
+            item.result === "win" ? "bg-green-500/20" : "bg-red-500/20"
+          }`;
+          div.innerHTML = `
+            <span class="text-white">${item.multiplier.toFixed(2)}x</span>
+            <span class="${
+              item.result === "win" ? "text-green-400" : "text-red-400"
+            }">
+              ${
+                item.result === "win" ? "+" : "-"
+              }Rp ${item.amount.toLocaleString("id-ID")}
+            </span>
+          `;
+          gameHistoryDiv.appendChild(div);
+        });
+      }
+
+      // Update bet info
+      function updateBetInfo() {
+        currentBetAmount.textContent = `Rp ${betAmount.toLocaleString(
+          "id-ID"
+        )}`;
+        currentAutoCashout.textContent =
+          autoCashout > 0 ? `${autoCashout.toFixed(2)}x` : "-";
+        betStatus.textContent = betAmount > 0 ? "Bet aktif" : "Tidak ada bet";
+      }
+
+      // Show win animation
+      function showWinAnimation(amount) {
+        const notification = document.createElement("div");
+        notification.className =
+          "fixed top-4 right-4 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50";
+        notification.innerHTML = `
+          <div class="flex items-center space-x-2">
+            <i class="fas fa-trophy text-yellow-300"></i>
+            <span>Menang Rp ${amount.toLocaleString("id-ID")}!</span>
+          </div>
+        `;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      }
+
+      // Show crash animation
+      function showCrashAnimation() {
+        const notification = document.createElement("div");
+        notification.className =
+          "fixed top-4 right-4 bg-red-500 text-white px-6 py-4 rounded-lg shadow-lg z-50";
+        notification.innerHTML = `
+          <div class="flex items-center space-x-2">
+            <i class="fas fa-bomb"></i>
+            <span>Game crashed!</span>
+          </div>
+        `;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.remove();
+        }, 3000);
+      }
+
+      // Event listeners
+      betButton.addEventListener("click", () => {
+        const amount = parseFloat(betAmountInput.value);
+        if (amount >= 1000) {
+          betAmount = amount;
+          updateBetInfo();
+          betButton.disabled = true;
+        } else {
+          alert("Minimum bet adalah Rp 1,000");
+        }
+      });
+
+      cashoutButton.addEventListener("click", cashout);
+
+      // Quick bet buttons
+      document.querySelectorAll(".quick-bet").forEach((button) => {
+        button.addEventListener("click", () => {
+          const amount = parseInt(button.dataset.amount);
+          betAmountInput.value = amount;
+        });
+      });
+
+      // Quick auto cashout buttons
+      document.querySelectorAll(".quick-cashout").forEach((button) => {
+        button.addEventListener("click", () => {
+          const multiplier = parseFloat(button.dataset.multiplier);
+          autoCashoutInput.value = multiplier;
+          autoCashout = multiplier;
+          updateBetInfo();
+        });
+      });
+
+      // Auto cashout input
+      autoCashoutInput.addEventListener("input", () => {
+        autoCashout = parseFloat(autoCashoutInput.value) || 0;
+        updateBetInfo();
+      });
+
+      // Sidebar toggle for mobile
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+      sidebarToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("-translate-x-full");
+        sidebarOverlay.classList.toggle("hidden");
+      });
+
+      sidebarOverlay.addEventListener("click", () => {
+        sidebar.classList.add("-translate-x-full");
+        sidebarOverlay.classList.add("hidden");
+      });
+
+      // Logout function
+      function logout() {
+        if (confirm("Apakah Anda yakin ingin logout?")) {
+          alert("Logout berhasil!");
+          window.location.href = "../auth/login.html";
+        }
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", () => {
+        initChart();
+        updateBetInfo();
+
+        // Start first game
+        setTimeout(() => {
+          startNewGame();
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>

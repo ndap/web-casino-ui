@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallet Management - CasinoApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "casino-gold": "#FFD700",
+              "casino-red": "#DC2626",
+              "casino-dark": "#1F2937",
+              "casino-purple": "#7C3AED",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-gradient-to-br from-casino-dark via-gray-900 to-casino-purple min-h-screen"
+  >
+    <!-- Sidebar -->
+    <div
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-black/30 backdrop-blur-md border-r border-casino-gold/20 transform -translate-x-full transition-transform duration-300 ease-in-out lg:translate-x-0"
+    >
+      <div class="flex flex-col h-full">
+        <!-- Logo -->
+        <div
+          class="flex items-center justify-center h-16 px-4 border-b border-casino-gold/20"
+        >
+          <h1 class="text-xl font-bold text-casino-gold">
+            <i class="fas fa-crown mr-2"></i>Admin Panel
+          </h1>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-6 space-y-2">
+          <a
+            href="dashboard.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-tachometer-alt mr-3"></i>
+            Dashboard
+          </a>
+          <a
+            href="userManagement.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-users mr-3"></i>
+            User Management
+          </a>
+          <a
+            href="gameManagement.html"
+            class="flex items-center px-4 py-3 text-white hover:text-casino-gold hover:bg-white/10 rounded-lg transition-colors"
+          >
+            <i class="fas fa-gamepad mr-3"></i>
+            Game Management
+          </a>
+          <a
+            href="walletManagement.html"
+            class="flex items-center px-4 py-3 text-casino-gold bg-casino-gold/20 rounded-lg"
+          >
+            <i class="fas fa-wallet mr-3"></i>
+            Wallet Management
+          </a>
+        </nav>
+
+        <!-- Admin Info -->
+        <div class="p-4 border-t border-casino-gold/20">
+          <div class="flex items-center space-x-3 mb-4">
+            <div
+              class="w-10 h-10 bg-casino-gold rounded-full flex items-center justify-center"
+            >
+              <i class="fas fa-user-shield text-black"></i>
+            </div>
+            <div>
+              <p class="text-white font-medium">Admin User</p>
+              <p class="text-gray-400 text-sm">Super Admin</p>
+            </div>
+          </div>
+          <button
+            onclick="logout()"
+            class="w-full bg-casino-red text-white py-2 px-4 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64">
+      <!-- Header -->
+      <header
+        class="bg-black/20 backdrop-blur-md border-b border-casino-gold/20"
+      >
+        <div class="flex items-center justify-between px-4 py-4">
+          <div class="flex items-center space-x-4">
+            <button
+              id="sidebarToggle"
+              class="lg:hidden text-white hover:text-casino-gold transition-colors"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-white">Wallet Management</h2>
+          </div>
+          <div class="flex items-center space-x-4">
+            <!-- Notifications -->
+            <button
+              class="relative text-white hover:text-casino-gold transition-colors"
+            >
+              <i class="fas fa-bell text-xl"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-casino-red text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                >4</span
+              >
+            </button>
+            <!-- System Status -->
+            <div class="bg-green-500/20 px-4 py-2 rounded-lg">
+              <div class="flex items-center space-x-2">
+                <div
+                  class="w-2 h-2 bg-green-400 rounded-full animate-pulse"
+                ></div>
+                <span class="text-white font-semibold text-sm"
+                  >System Online</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Wallet Management Content -->
+      <main class="p-6">
+        <!-- Page Header -->
+        <div class="mb-8">
+          <h1 class="text-3xl font-bold text-white mb-2">Wallet Management</h1>
+          <p class="text-gray-300">
+            Kelola saldo dan transaksi wallet pengguna
+          </p>
+        </div>
+
+        <!-- Wallet Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <!-- Total Balance -->
+          <div
+            class="bg-gradient-to-br from-casino-gold/20 to-casino-gold/10 backdrop-blur-md rounded-xl p-6 border border-casino-gold/30"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-gray-300 text-sm">Total Balance</p>
+                <p class="text-3xl font-bold text-casino-gold">Rp 125.5M</p>
+              </div>
+              <div
+                class="w-16 h-16 bg-casino-gold/20 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-wallet text-2xl text-casino-gold"></i>
+              </div>
+            </div>
+            <div class="flex items-center text-green-400 text-sm">
+              <i class="fas fa-arrow-up mr-1"></i>
+              <span>+5.2% dari kemarin</span>
+            </div>
+          </div>
+
+          <!-- Pending Withdrawals -->
+          <div
+            class="bg-gradient-to-br from-red-500/20 to-red-500/10 backdrop-blur-md rounded-xl p-6 border border-red-500/30"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="text-gray-300 text-sm">Pending Withdrawals</p>
+                <p class="text-3xl font-bold text-red-400">23</p>
+              </div>
+              <div
+                class="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center"
+              >
+                <i class="fas fa-clock text-2xl text-red-400"></i>
+              </div>
+            </div>
+            <div class="flex items-center text-red-400 text-sm">
+              <i class="fas fa-exclamation-triangle mr-1"></i>
+              <span>Perlu review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div
+          class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 mb-8"
+        >
+          <div
+            class="flex flex-col lg:flex-row gap-4 items-center justify-between"
+          >
+            <div class="flex flex-col sm:flex-row gap-4 flex-1">
+              <!-- Search -->
+              <div class="relative flex-1">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Cari user berdasarkan nama, nomor telepon, atau username..."
+                  class="w-full px-4 py-3 pl-10 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+                />
+                <i
+                  class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                ></i>
+              </div>
+
+              <!-- Filter Balance Range -->
+              <select
+                id="balanceFilter"
+                class="px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+              >
+                <option value="">Semua Balance</option>
+                <option value="0-100000">Rp 0 - 100,000</option>
+                <option value="100000-1000000">Rp 100,000 - 1,000,000</option>
+                <option value="1000000-10000000">
+                  Rp 1,000,000 - 10,000,000
+                </option>
+                <option value="10000000+">Rp 10,000,000+</option>
+              </select>
+
+              <!-- Filter Status -->
+              <select
+                id="statusFilter"
+                class="px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+              >
+                <option value="">Semua Status</option>
+                <option value="active">Active</option>
+                <option value="suspended">Suspended</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-3">
+              <button
+                onclick="exportWallets()"
+                class="bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                <i class="fas fa-download mr-2"></i>Export
+              </button>
+              <button
+                onclick="bulkTopUp()"
+                class="bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 transition-colors"
+              >
+                <i class="fas fa-plus mr-2"></i>Bulk Top Up
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Wallet Table -->
+        <div
+          class="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 overflow-hidden"
+        >
+          <div class="p-6 border-b border-white/20">
+            <h3 class="text-xl font-bold text-white">
+              <i class="fas fa-table mr-2 text-casino-gold"></i>Users Wallet
+              List
+            </h3>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-white">
+              <thead class="bg-white/5">
+                <tr>
+                  <th class="text-left py-4 px-6 font-semibold">User</th>
+                  <th class="text-left py-4 px-6 font-semibold">
+                    Phone Number
+                  </th>
+                  <th class="text-left py-4 px-6 font-semibold">Balance</th>
+                  <th class="text-left py-4 px-6 font-semibold">Status</th>
+                  <th class="text-left py-4 px-6 font-semibold">
+                    Last Transaction
+                  </th>
+                  <th class="text-left py-4 px-6 font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="walletsTableBody">
+                <!-- User 1 -->
+                <tr
+                  class="border-b border-white/10 hover:bg-white/5 transition-colors"
+                >
+                  <td class="py-4 px-6">
+                    <div class="flex items-center space-x-3">
+                      <div
+                        class="w-10 h-10 bg-casino-gold rounded-full flex items-center justify-center"
+                      >
+                        <i class="fas fa-user text-black"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">John Doe</p>
+                        <p class="text-gray-400 text-sm">@johndoe123</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-6">+62 812-3456-7890</td>
+                  <td class="py-4 px-6 font-semibold text-casino-gold">
+                    Rp 2,500,000
+                  </td>
+                  <td class="py-4 px-6">
+                    <span
+                      class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      Active
+                    </span>
+                  </td>
+                  <td class="py-4 px-6 text-gray-400">2 hours ago</td>
+                  <td class="py-4 px-6">
+                    <div class="flex space-x-2">
+                      <button
+                        onclick="topUpWallet('user1', 'John Doe', 2500000)"
+                        class="text-green-400 hover:text-green-300 transition-colors"
+                        title="Top Up"
+                      >
+                        <i class="fas fa-plus"></i>
+                      </button>
+                      <button
+                        onclick="deductWallet('user1', 'John Doe', 2500000)"
+                        class="text-red-400 hover:text-red-300 transition-colors"
+                        title="Deduct"
+                      >
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <button
+                        onclick="viewWalletHistory('user1')"
+                        class="text-blue-400 hover:text-blue-300 transition-colors"
+                        title="View History"
+                      >
+                        <i class="fas fa-history"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- User 2 -->
+                <tr
+                  class="border-b border-white/10 hover:bg-white/5 transition-colors"
+                >
+                  <td class="py-4 px-6">
+                    <div class="flex items-center space-x-3">
+                      <div
+                        class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center"
+                      >
+                        <i class="fas fa-user text-white"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">Jane Smith</p>
+                        <p class="text-gray-400 text-sm">@janesmith456</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-6">+62 813-4567-8901</td>
+                  <td class="py-4 px-6 font-semibold text-casino-gold">
+                    Rp 850,000
+                  </td>
+                  <td class="py-4 px-6">
+                    <span
+                      class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      Active
+                    </span>
+                  </td>
+                  <td class="py-4 px-6 text-gray-400">5 hours ago</td>
+                  <td class="py-4 px-6">
+                    <div class="flex space-x-2">
+                      <button
+                        onclick="topUpWallet('user2', 'Jane Smith', 850000)"
+                        class="text-green-400 hover:text-green-300 transition-colors"
+                        title="Top Up"
+                      >
+                        <i class="fas fa-plus"></i>
+                      </button>
+                      <button
+                        onclick="deductWallet('user2', 'Jane Smith', 850000)"
+                        class="text-red-400 hover:text-red-300 transition-colors"
+                        title="Deduct"
+                      >
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <button
+                        onclick="viewWalletHistory('user2')"
+                        class="text-blue-400 hover:text-blue-300 transition-colors"
+                        title="View History"
+                      >
+                        <i class="fas fa-history"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- User 3 (Suspended) -->
+                <tr
+                  class="border-b border-white/10 hover:bg-white/5 transition-colors"
+                >
+                  <td class="py-4 px-6">
+                    <div class="flex items-center space-x-3">
+                      <div
+                        class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center"
+                      >
+                        <i class="fas fa-user text-white"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">Mike Johnson</p>
+                        <p class="text-gray-400 text-sm">@mikej789</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-6">+62 814-5678-9012</td>
+                  <td class="py-4 px-6 font-semibold text-gray-400">Rp 0</td>
+                  <td class="py-4 px-6">
+                    <span
+                      class="bg-red-500/20 text-red-400 px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      Suspended
+                    </span>
+                  </td>
+                  <td class="py-4 px-6 text-gray-400">3 days ago</td>
+                  <td class="py-4 px-6">
+                    <div class="flex space-x-2">
+                      <button
+                        onclick="topUpWallet('user3', 'Mike Johnson', 0)"
+                        class="text-green-400 hover:text-green-300 transition-colors"
+                        title="Top Up"
+                      >
+                        <i class="fas fa-plus"></i>
+                      </button>
+                      <button
+                        onclick="deductWallet('user3', 'Mike Johnson', 0)"
+                        class="text-red-400 hover:text-red-300 transition-colors"
+                        title="Deduct"
+                      >
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <button
+                        onclick="viewWalletHistory('user3')"
+                        class="text-blue-400 hover:text-blue-300 transition-colors"
+                        title="View History"
+                      >
+                        <i class="fas fa-history"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- User 4 -->
+                <tr
+                  class="border-b border-white/10 hover:bg-white/5 transition-colors"
+                >
+                  <td class="py-4 px-6">
+                    <div class="flex items-center space-x-3">
+                      <div
+                        class="w-10 h-10 bg-casino-purple rounded-full flex items-center justify-center"
+                      >
+                        <i class="fas fa-user text-white"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">Sarah Wilson</p>
+                        <p class="text-gray-400 text-sm">@sarahw101</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-6">+62 815-6789-0123</td>
+                  <td class="py-4 px-6 font-semibold text-casino-gold">
+                    Rp 5,200,000
+                  </td>
+                  <td class="py-4 px-6">
+                    <span
+                      class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      Active
+                    </span>
+                  </td>
+                  <td class="py-4 px-6 text-gray-400">1 hour ago</td>
+                  <td class="py-4 px-6">
+                    <div class="flex space-x-2">
+                      <button
+                        onclick="topUpWallet('user4', 'Sarah Wilson', 5200000)"
+                        class="text-green-400 hover:text-green-300 transition-colors"
+                        title="Top Up"
+                      >
+                        <i class="fas fa-plus"></i>
+                      </button>
+                      <button
+                        onclick="deductWallet('user4', 'Sarah Wilson', 5200000)"
+                        class="text-red-400 hover:text-red-300 transition-colors"
+                        title="Deduct"
+                      >
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <button
+                        onclick="viewWalletHistory('user4')"
+                        class="text-blue-400 hover:text-blue-300 transition-colors"
+                        title="View History"
+                      >
+                        <i class="fas fa-history"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- User 5 -->
+                <tr
+                  class="border-b border-white/10 hover:bg-white/5 transition-colors"
+                >
+                  <td class="py-4 px-6">
+                    <div class="flex items-center space-x-3">
+                      <div
+                        class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center"
+                      >
+                        <i class="fas fa-user text-white"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">David Brown</p>
+                        <p class="text-gray-400 text-sm">@davidb202</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-4 px-6">+62 816-7890-1234</td>
+                  <td class="py-4 px-6 font-semibold text-casino-gold">
+                    Rp 150,000
+                  </td>
+                  <td class="py-4 px-6">
+                    <span
+                      class="bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full text-sm font-medium"
+                    >
+                      Pending
+                    </span>
+                  </td>
+                  <td class="py-4 px-6 text-gray-400">Never</td>
+                  <td class="py-4 px-6">
+                    <div class="flex space-x-2">
+                      <button
+                        onclick="topUpWallet('user5', 'David Brown', 150000)"
+                        class="text-green-400 hover:text-green-300 transition-colors"
+                        title="Top Up"
+                      >
+                        <i class="fas fa-plus"></i>
+                      </button>
+                      <button
+                        onclick="deductWallet('user5', 'David Brown', 150000)"
+                        class="text-red-400 hover:text-red-300 transition-colors"
+                        title="Deduct"
+                      >
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <button
+                        onclick="viewWalletHistory('user5')"
+                        class="text-blue-400 hover:text-blue-300 transition-colors"
+                        title="View History"
+                      >
+                        <i class="fas fa-history"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="p-6 border-t border-white/20">
+            <div class="flex items-center justify-between">
+              <div class="text-gray-400 text-sm">
+                Showing 1-5 of 2,847 wallets
+              </div>
+              <div class="flex space-x-2">
+                <button
+                  class="px-3 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors disabled:opacity-50"
+                  disabled
+                >
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <button
+                  class="px-3 py-2 bg-casino-gold text-black rounded-lg font-semibold"
+                >
+                  1
+                </button>
+                <button
+                  class="px-3 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
+                >
+                  2
+                </button>
+                <button
+                  class="px-3 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
+                >
+                  3
+                </button>
+                <span class="px-3 py-2 text-gray-400">...</span>
+                <button
+                  class="px-3 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
+                >
+                  570
+                </button>
+                <button
+                  class="px-3 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition-colors"
+                >
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div
+      id="sidebarOverlay"
+      class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"
+    ></div>
+
+    <!-- Top Up Modal -->
+    <div
+      id="topUpModal"
+      class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 p-6 w-full max-w-md"
+      >
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold text-white">
+            <i class="fas fa-plus mr-2 text-green-400"></i>Top Up Wallet
+          </h3>
+          <button
+            onclick="closeTopUpModal()"
+            class="text-gray-400 hover:text-white transition-colors"
+          >
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <p class="text-gray-300 mb-2">
+            User:
+            <span id="topUpUserName" class="text-white font-semibold"></span>
+          </p>
+          <p class="text-gray-300 mb-4">
+            Current Balance:
+            <span
+              id="topUpCurrentBalance"
+              class="text-casino-gold font-semibold"
+            ></span>
+          </p>
+        </div>
+
+        <form id="topUpForm" class="space-y-4">
+          <div>
+            <label
+              for="topUpAmount"
+              class="block text-sm font-medium text-white mb-2"
+            >
+              <i class="fas fa-coins mr-1 text-casino-gold"></i>Amount (Rp)
+            </label>
+            <input
+              id="topUpAmount"
+              name="amount"
+              type="number"
+              min="1000"
+              step="1000"
+              required
+              class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+              placeholder="Enter amount to top up"
+            />
+          </div>
+
+          <div>
+            <label
+              for="topUpReason"
+              class="block text-sm font-medium text-white mb-2"
+            >
+              <i class="fas fa-comment mr-1 text-blue-400"></i>Reason
+            </label>
+            <select
+              id="topUpReason"
+              name="reason"
+              required
+              class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+            >
+              <option value="">Select reason</option>
+              <option value="bonus">Bonus</option>
+              <option value="refund">Refund</option>
+              <option value="promotion">Promotion</option>
+              <option value="compensation">Compensation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="topUpNote"
+              class="block text-sm font-medium text-white mb-2"
+            >
+              <i class="fas fa-sticky-note mr-1 text-yellow-400"></i>Note
+              (Optional)
+            </label>
+            <textarea
+              id="topUpNote"
+              name="note"
+              rows="3"
+              class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all resize-none"
+              placeholder="Additional notes..."
+            ></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-4">
+            <button
+              type="submit"
+              class="flex-1 bg-green-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+            >
+              <i class="fas fa-check mr-2"></i>Confirm Top Up
+            </button>
+            <button
+              type="button"
+              onclick="closeTopUpModal()"
+              class="flex-1 bg-gray-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-gray-700 transition-colors"
+            >
+              <i class="fas fa-times mr-2"></i>Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Deduct Modal -->
+    <div
+      id="deductModal"
+      class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 p-6 w-full max-w-md"
+      >
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold text-white">
+            <i class="fas fa-minus mr-2 text-red-400"></i>Deduct Wallet
+          </h3>
+          <button
+            onclick="closeDeductModal()"
+            class="text-gray-400 hover:text-white transition-colors"
+          >
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <p class="text-gray-300 mb-2">
+            User:
+            <span id="deductUserName" class="text-white font-semibold"></span>
+          </p>
+          <p class="text-gray-300 mb-4">
+            Current Balance:
+            <span
+              id="deductCurrentBalance"
+              class="text-casino-gold font-semibold"
+            ></span>
+          </p>
+        </div>
+
+        <form id="deductForm" class="space-y-4">
+          <div>
+            <label
+              for="deductAmount"
+              class="block text-sm font-medium text-white mb-2"
+            >
+              <i class="fas fa-coins mr-1 text-red-400"></i>Amount (Rp)
+            </label>
+            <input
+              id="deductAmount"
+              name="amount"
+              type="number"
+              min="1000"
+              step="1000"
+              required
+              class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+              placeholder="Enter amount to deduct"
+            />
+          </div>
+
+          <div>
+            <label
+              for="deductReason"
+              class="block text-sm font-medium text-white mb-2"
+            >
+              <i class="fas fa-comment mr-1 text-blue-400"></i>Reason
+            </label>
+            <select
+              id="deductReason"
+              name="reason"
+              required
+              class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all"
+            >
+              <option value="">Select reason</option>
+              <option value="penalty">Penalty</option>
+              <option value="fraud">Fraud Detection</option>
+              <option value="chargeback">Chargeback</option>
+              <option value="violation">Terms Violation</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="deductNote"
+              class="block text-sm font-medium text-white mb-2"
+            >
+              <i class="fas fa-sticky-note mr-1 text-yellow-400"></i>Note
+              (Optional)
+            </label>
+            <textarea
+              id="deductNote"
+              name="note"
+              rows="3"
+              class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-casino-gold focus:border-transparent transition-all resize-none"
+              placeholder="Additional notes..."
+            ></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-4">
+            <button
+              type="submit"
+              class="flex-1 bg-red-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-red-700 transition-colors"
+            >
+              <i class="fas fa-check mr-2"></i>Confirm Deduct
+            </button>
+            <button
+              type="button"
+              onclick="closeDeductModal()"
+              class="flex-1 bg-gray-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-gray-700 transition-colors"
+            >
+              <i class="fas fa-times mr-2"></i>Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // Sidebar toggle for mobile
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+      sidebarToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("-translate-x-full");
+        sidebarOverlay.classList.toggle("hidden");
+      });
+
+      sidebarOverlay.addEventListener("click", () => {
+        sidebar.classList.add("-translate-x-full");
+        sidebarOverlay.classList.add("hidden");
+      });
+
+      // Logout function
+      function logout() {
+        if (confirm("Apakah Anda yakin ingin logout dari admin panel?")) {
+          alert("Logout berhasil!");
+          window.location.href = "../auth/login.html";
+        }
+      }
+
+      // Wallet management functions
+      function topUpWallet(userId, userName, currentBalance) {
+        document.getElementById("topUpUserName").textContent = userName;
+        document.getElementById("topUpCurrentBalance").textContent =
+          "Rp " + currentBalance.toLocaleString("id-ID");
+        document.getElementById("topUpModal").classList.remove("hidden");
+      }
+
+      function deductWallet(userId, userName, currentBalance) {
+        document.getElementById("deductUserName").textContent = userName;
+        document.getElementById("deductCurrentBalance").textContent =
+          "Rp " + currentBalance.toLocaleString("id-ID");
+        document.getElementById("deductModal").classList.remove("hidden");
+      }
+
+      function viewWalletHistory(userId) {
+        alert(`Viewing wallet history for user: ${userId}`);
+      }
+
+      function closeTopUpModal() {
+        document.getElementById("topUpModal").classList.add("hidden");
+        document.getElementById("topUpForm").reset();
+      }
+
+      function closeDeductModal() {
+        document.getElementById("deductModal").classList.add("hidden");
+        document.getElementById("deductForm").reset();
+      }
+
+      function exportWallets() {
+        alert("Exporting wallets data...");
+      }
+
+      function bulkTopUp() {
+        alert("Redirecting to Bulk Top Up page...");
+      }
+
+      // Form submissions
+      document
+        .getElementById("topUpForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const amount = document.getElementById("topUpAmount").value;
+          const reason = document.getElementById("topUpReason").value;
+
+          if (!amount || !reason) {
+            alert("Mohon lengkapi semua field!");
+            return;
+          }
+
+          if (parseInt(amount) < 1000) {
+            alert("Amount minimal Rp 1,000!");
+            return;
+          }
+
+          alert(
+            `Top up berhasil! Amount: Rp ${parseInt(amount).toLocaleString(
+              "id-ID"
+            )}`
+          );
+          closeTopUpModal();
+        });
+
+      document
+        .getElementById("deductForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const amount = document.getElementById("deductAmount").value;
+          const reason = document.getElementById("deductReason").value;
+
+          if (!amount || !reason) {
+            alert("Mohon lengkapi semua field!");
+            return;
+          }
+
+          if (parseInt(amount) < 1000) {
+            alert("Amount minimal Rp 1,000!");
+            return;
+          }
+
+          alert(
+            `Deduct berhasil! Amount: Rp ${parseInt(amount).toLocaleString(
+              "id-ID"
+            )}`
+          );
+          closeDeductModal();
+        });
+
+      // Search functionality
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", function (e) {
+          const searchTerm = e.target.value.toLowerCase();
+          const rows = document.querySelectorAll("#walletsTableBody tr");
+
+          rows.forEach((row) => {
+            const userName = row
+              .querySelector("td:first-child p:first-child")
+              .textContent.toLowerCase();
+            const userPhone = row
+              .querySelector("td:nth-child(2)")
+              .textContent.toLowerCase();
+            const username = row
+              .querySelector("td:first-child p:last-child")
+              .textContent.toLowerCase();
+
+            if (
+              userName.includes(searchTerm) ||
+              userPhone.includes(searchTerm) ||
+              username.includes(searchTerm)
+            ) {
+              row.style.display = "";
+            } else {
+              row.style.display = "none";
+            }
+          });
+        });
+
+      // Filter functionality
+      document
+        .getElementById("statusFilter")
+        .addEventListener("change", function (e) {
+          filterTable();
+        });
+
+      document
+        .getElementById("balanceFilter")
+        .addEventListener("change", function (e) {
+          filterTable();
+        });
+
+      function filterTable() {
+        const statusFilter = document.getElementById("statusFilter").value;
+        const balanceFilter = document.getElementById("balanceFilter").value;
+        const rows = document.querySelectorAll("#walletsTableBody tr");
+
+        rows.forEach((row) => {
+          const status = row
+            .querySelector("td:nth-child(4) span")
+            .textContent.toLowerCase();
+          const balanceText = row.querySelector("td:nth-child(3)").textContent;
+          const balance = parseInt(balanceText.replace(/[^\d]/g, ""));
+
+          let showRow = true;
+
+          if (statusFilter && status !== statusFilter) {
+            showRow = false;
+          }
+
+          if (balanceFilter) {
+            const [min, max] = balanceFilter
+              .split("-")
+              .map((val) =>
+                val === "10000000+"
+                  ? [10000000, Infinity]
+                  : val === "0"
+                  ? [0, 100000]
+                  : parseInt(val)
+              );
+
+            if (Array.isArray(min)) {
+              if (balance < min[0]) showRow = false;
+            } else if (max === undefined) {
+              if (balance < min) showRow = false;
+            } else {
+              if (balance < min || balance > max) showRow = false;
+            }
+          }
+
+          row.style.display = showRow ? "" : "none";
+        });
+      }
+
+      // Add some interactive animations
+      document.addEventListener("DOMContentLoaded", function () {
+        // Animate cards on load
+        const cards = document.querySelectorAll(
+          ".bg-white\\/10.backdrop-blur-md"
+        );
+        cards.forEach((card, index) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          setTimeout(() => {
+            card.style.transition = "all 0.5s ease";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          }, index * 100);
+        });
+
+        // Add hover effects to buttons
+        const buttons = document.querySelectorAll("button");
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", function () {
+            this.style.transform = "scale(1.05)";
+          });
+          button.addEventListener("mouseleave", function () {
+            this.style.transform = "scale(1)";
+          });
+        });
+      });
+
+      // Add notification click handler
+      document
+        .querySelector("button:has(.fa-bell)")
+        ?.addEventListener("click", function () {
+          alert(
+            "Wallet Management Notifications:\n1. Large withdrawal request pending approval\n2. Suspicious transaction detected\n3. Wallet balance below minimum threshold\n4. New user wallet verification needed"
+          );
+        });
+    </script>
+  </body>
+</html>
